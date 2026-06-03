@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VADYA OFM — Почему 90% новичков не зарабатывают на AI-моделях — и как попасть в 10%</title>
+  
+  <!-- Google Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN SYSTEM & VARIABLES
+       ═══════════════════════════════════════ */
+    :root {
+      --bg:           #FAFAF6;  /* warm off-white, main background */
+      --surface:      #FFFFFF;  /* pure white, cards */
+      --surface2:     #F6F5F0;  /* light warm grey, secondary sections */
+      --border:       #E6E4DC;  /* soft warm beige borders */
+      --text:         #1A1A1A;  /* primary headlines */
+      --body:         #3C3C3C;  /* body text */
+      --muted:        #8A8A82;  /* captions, labels */
+      --dim:          #C0BEB5;  /* dividers, placeholders */
+      --highlight:    #F8F3E6;  /* warm cream — pull quotes, callouts */
+      --cta-bg:       #1A1A1A;  /* CTA button background */
+      --cta-text:     #FFFFFF;  /* CTA button text */
+      --tag-bg:       #1A1A1A;  /* category tag background */
+      --tag-text:     #FFFFFF;  /* category tag text */
+      --card-bad-bg:  #FDF4F4;  /* soft warm red tint */
+      --card-bad-br:  #EDD0D0;  /* soft warm red border */
+      --card-good-bg: #F4FAF5;  /* soft warm green tint */
+      --card-good-br: #C0DEC8;  /* soft warm green border */
+    }
+
+    /* ═══════════════════════════════════════
+       BASE RESET & LAYOUT
+       ═══════════════════════════════════════ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-spacing {
+      margin-top: 100px;
+      margin-bottom: 100px;
+    }
+
+    /* ═══════════════════════════════════════
+       TYPOGRAPHY
+       ═══════════════════════════════════════ */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--body);
+    }
+
+    .label-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .subhead-editorial {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Pull Quote Style */
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: #2A2A2A;
+      border-left: 3px solid var(--text);
+      padding: 24px 32px;
+      background-color: var(--highlight);
+      margin: 40px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       READING PROGRESS BAR (FIXED TOP)
+       ═══════════════════════════════════════ */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background-color: var(--text);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATIONS & TRANSITIONS
+       ═══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stagger-load {
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Component Hover Transitions */
+    .hover-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hover-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    /* ═══════════════════════════════════════
+       UI COMPONENTS
+       ═══════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 24px;
+      text-decoration: none;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      border: 1px solid var(--text);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 28px;
+      text-decoration: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface2);
+      opacity: 0.85;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 12px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border);
+      border: none;
+    }
+
+    /* ═══════════════════════════════════════
+       STICKY NAVIGATION
+       ═══════════════════════════════════════ */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .sticky-nav.scrolled {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-center {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    /* ═══════════════════════════════════════
+       HERO / ARTICLE HEADER
+       ═══════════════════════════════════════ */
+    .hero-section {
+      padding-top: 60px;
+      padding-bottom: 40px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      font-size: 82px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--text);
+      margin-bottom: 32px;
+      max-width: 900px;
+    }
+
+    .hero-subhead {
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    /* Author line container */
+    .author-line {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      gap: 20px;
+    }
+
+    .author-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Fixed round avatar layout */
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      background-color: var(--text);
+      color: var(--surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .author-meta-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 8px;
+      row-gap: 2px;
+    }
+
+    .author-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .author-role {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .author-separator {
+      color: var(--border);
+      font-size: 14px;
+    }
+
+    .author-share {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Premium Link Share Button & Tooltip */
+    .share-circle {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .share-circle:hover {
+      background-color: var(--surface2);
+      border-color: var(--dim);
+    }
+
+    .tooltip {
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background-color: var(--text);
+      color: var(--surface);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      z-index: 10;
+    }
+
+    .tooltip.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Stats Pills */
+    .stats-pills-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 28px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .stat-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 4: 7 MISTAKES MAIN LIST
+       ═══════════════════════════════════════ */
+    .mistake-list {
+      margin-top: 40px;
+    }
+
+    .mistake-row {
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .mistake-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 80px;
+      opacity: 0;
+      transition: opacity 0.5s ease-out, color 0.3s ease;
+    }
+
+    .mistake-row:hover .mistake-num {
+      color: var(--text);
+    }
+
+    .mistake-content-inner {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mistake-visible .mistake-num {
+      opacity: 1;
+    }
+
+    .mistake-visible .mistake-content-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mistake-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .mistake-desc {
+      font-size: 17px;
+      color: var(--body);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .course-marker {
+      background-color: var(--highlight);
+      border-left: 2px solid #C0A060;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #5A4A2A;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    /* Soft CTA Block 1 (between 4 and 5) */
+    .soft-cta-box {
+      background-color: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-top: 48px;
+      margin-bottom: 48px;
+    }
+
+    .soft-cta-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .soft-cta-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 5: WHAT THOSE IN 10% DO
+       ═══════════════════════════════════════ */
+    .success-thesis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background-color: var(--border);
+      margin-top: 32px;
+    }
+
+    .thesis-row {
+      background-color: var(--surface);
+      padding: 24px 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .thesis-row:hover {
+      background-color: var(--surface2);
+    }
+
+    .thesis-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--dim);
+      transition: color 0.3s ease;
+      margin-top: 4px;
+    }
+
+    .thesis-row:hover .thesis-num {
+      color: var(--text);
+    }
+
+    .thesis-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .thesis-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 6: TRANSITION TO COURSE
+       ═══════════════════════════════════════ */
+    .transition-section {
+      background-color: var(--surface2);
+      padding: 80px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .transition-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 40px;
+    }
+
+    .pricing-stack-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background-color: var(--border);
+    }
+
+    .price-card {
+      background-color: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-card.popular {
+      border-top: 2px solid var(--text);
+    }
+
+    .price-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 7: DIAGNOSTIC CALL (CTA)
+       ═══════════════════════════════════════ */
+    .diagnostic-block {
+      max-width: 680px;
+      margin: 48px auto 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 48px;
+      position: relative;
+      text-align: left;
+    }
+
+    .free-badge {
+      position: absolute;
+      top: -12px;
+      right: 32px;
+      background-color: var(--text);
+      color: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 12px;
+      letter-spacing: 1px;
+    }
+
+    .diagnostic-title {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .diagnostic-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    .diagnostic-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .diag-point {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .diag-point::before {
+      content: '→';
+      color: var(--muted);
+      font-weight: bold;
+    }
+
+    .for-whom-block {
+      background-color: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .for-whom-block strong {
+      color: var(--text);
+    }
+
+    .btn-cta-full {
+      width: 100%;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.2s ease;
+      display: block;
+      text-decoration: none;
+    }
+
+    .btn-cta-full:hover {
+      opacity: 0.85;
+    }
+
+    .cta-footnote {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .bonus-block {
+      max-width: 680px;
+      margin: 32px auto 0 auto;
+      background-color: var(--highlight);
+      border: 1px solid #E6D9BC;
+      padding: 28px 32px;
+      display: flex;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .bonus-icon-wrapper {
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .bonus-content h4 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .bonus-list {
+      list-style-type: none;
+    }
+
+    .bonus-list li {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--body);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bonus-list .check-icon {
+      color: #1C7A3E;
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 8: NEXT GUIDE
+       ═══════════════════════════════════════ */
+    .next-guide-section {
+      border-top: 1px solid var(--border);
+      padding: 60px 0;
+      margin-top: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* ═══════════════════════════════════════
+       BLOCK 9: FOOTER
+       ═══════════════════════════════════════ */
+    .main-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background-color: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #BBBBBB;
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE DESIGN (768px BREAKPOINT)
+       ═══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 64px;
+      }
+      .club-header {
+        gap: 40px;
+      }
+      .club-header-left h2 {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .sticky-nav {
+        padding: 16px 20px;
+      }
+
+      .nav-center {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 44px;
+        line-height: 1.05;
+      }
+
+      .hero-subhead {
+        font-size: 18px;
+        margin-bottom: 32px;
+      }
+
+      .author-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+      }
+
+      .author-meta-text {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 2px;
+      }
+
+      .author-separator {
+        display: none;
+      }
+
+      h2 {
+        font-size: 32px !important;
+      }
+
+      .section-spacing {
+        margin-top: 60px;
+        margin-bottom: 60px;
+      }
+
+      /* Stack columns strictly on mobile */
+      .mistake-row {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        padding: 32px 0;
+      }
+
+      .mistake-num {
+        font-size: 48px;
+        width: auto;
+      }
+
+      .soft-cta-box {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: left !important;
+        padding: 24px !important;
+        gap: 20px !important;
+      }
+
+      .soft-cta-box .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .success-thesis-list,
+      .pricing-stack-column,
+      .transition-layout, 
+      .diagnostic-points, 
+      .next-guide-section {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+
+      .thesis-row {
+        padding: 20px !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+      }
+
+      .transition-section {
+        padding: 60px 20px;
+      }
+
+      .diagnostic-block, .bonus-block {
+        padding: 24px;
+      }
+
+      .free-badge {
+        right: 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      /* Convert stats row to column on mobile to prevent clipping */
+      .stats-pills-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar (Fixed Top) -->
+  <div class="progress-bar" id="reading-progress"></div>
+
+  <!-- ━━ БЛОК 1: НАВИГАЦИЯ (sticky) -->
+  <nav class="sticky-nav" id="main-nav">
+    <a href="#" class="nav-logo">VADYA OFM</a>
+    <div class="nav-center">Монетизация AI-моделей · Практика и система</div>
+    <a href="#cta-section" class="btn-primary">Записаться на разбор →</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- ━━ БЛОК 2: ГЕРОЙ (article header) -->
+    <header class="hero-section section-spacing" id="hero-section">
+      <div class="hero-meta-row staggered-load">
+        <span class="pill-tag" style="border-radius: 0;">ГАЙД .04</span>
+        <span class="hero-meta-text">· &nbsp; Бесплатный гайд · 12 минут чтения · 2025</span>
+      </div>
+
+      <h1 class="hero-title staggered-load delay-1">
+        Почему 90% новичков<br>
+        не зарабатывают на AI-моделях —<br>
+        и как попасть в 10%
+      </h1>
+
+      <p class="subhead-editorial hero-subhead staggered-load delay-2">
+        7 конкретных ошибок, которые убивают доход до того, как он появился. Честный разбор без воды и оправданий.
+      </p>
+
+      <div class="author-line staggered-load delay-3">
+        <div class="author-left">
+          <div class="author-avatar">V</div>
+          <div class="author-meta-text">
+            <span class="author-name">Автор: Вадя</span>
+            <span class="author-separator">·</span>
+            <span class="author-role">Эксперт по AI-моделям</span>
+          </div>
+        </div>
+        <div class="author-share">
+          <span>Поделиться гайдом:</span>
+          <button class="share-circle" id="share-link-btn" data-url="https://vadyaofm4.vercel.app" aria-label="Скопировать ссылку">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span class="tooltip" id="copy-tooltip">Ссылка скопирована</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-pills-row staggered-load delay-4">
+        <div class="stat-item">
+          <span class="stat-label">7 ОШИБОК</span>
+          <span class="stat-val">Критический анализ</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">ЧЕСТНЫЙ РАЗБОР</span>
+          <span class="stat-val">Без воды и иллюзий</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">КАК ПОПАСТЬ В 10%</span>
+          <span class="stat-val">Рабочая методология</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+    </header>
+
+    <!-- ━━ БЛОК 3: ВСТУПЛЕНИЕ -->
+    <section class="reveal-on-scroll">
+      <div class="pull-quote">
+        "Большинство бросают через 2–3 недели. Не потому что ниша не работает. А потому что делают одни и те же предсказуемые ошибки — снова и снова."
+      </div>
+
+      <p class="editorial-p">
+        AI-модели — это не лотерея. Те, кто зарабатывает, делают конкретные вещи правильно. Те, кто бросает — совершают одни и те же типичные ошибки, даже не зная об этом. В этом гайде — честный разбор каждой из них.
+      </p>
+      <p class="editorial-p">
+        Если узнаешь себя хотя бы в двух пунктах — значит, именно здесь ты теряешь деньги. Хорошая новость: каждая из этих ошибок исправляется. Плохая: сама по себе она не исправится, требуются системные действия.
+      </p>
+    </section>
+
+    <!-- ━━ БЛОК 4: 7 ОШИБОК — ОСНОВНОЙ КОНТЕНТ -->
+    <section class="section-spacing" id="mistakes-section">
+      <span class="label-mono">// РАЗБОР ОШИБОК</span>
+      <h2>7 ошибок, которые убивают доход на старте</h2>
+
+      <div class="mistake-list">
+        
+        <!-- Ошибка 01 -->
+        <div class="mistake-row reveal-on-scroll" id="m1">
+          <div class="mistake-num">01</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Выбор не той платформы с самого старта</h3>
+            <p class="mistake-desc">
+              Новички идут туда, где «все сидят» — а не туда, где платят. OnlyFans кажется очевидным выбором, но у него высокая комиссия, жёсткая модерация и западная аудитория туда уже не идёт так активно.
+            </p>
+            <p class="mistake-desc">
+              Правильный выбор платформы зависит от типа модели, целевой аудитории и стратегии монетизации. Один неправильный выбор в начале — и ты работаешь месяц в минус.
+            </p>
+            <p class="mistake-desc">
+              Платформа — это не просто «где выложить». Это алгоритм, аудитория, комиссия и правила игры. Менять платформу через месяц — значит начинать с нуля.
+            </p>
+            <div class="course-marker">
+              В курсе: разбор каждой платформы под конкретный тип модели и стратегию.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ошибка 02 -->
+        <div class="mistake-row reveal-on-scroll" id="m2">
+          <div class="mistake-num">02</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Модель без личности и без истории</h3>
+            <p class="mistake-desc">
+              AI-модель без характера, бэкграунда и визуального стиля — это просто набор картинок. Люди не платят за фото. Люди платят за персонажа, за историю, за ощущение связи с кем-то конкретным.
+            </p>
+            <p class="mistake-desc">
+              Модель нужно придумать как персонажа: имя, характер, история, привычки, любимые места, стиль общения. Чем более «живой» она кажется — тем выше средний чек и LTV подписчика.
+            </p>
+            <p class="mistake-desc">
+              Большинство пропускают этот этап, считая его необязательным. И именно поэтому их модель не выделяется среди тысяч других.
+            </p>
+            <div class="course-marker">
+              В курсе: шаблон создания персонажа с примерами моделей учеников.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ошибка 03 -->
+        <div class="mistake-row reveal-on-scroll" id="m3">
+          <div class="mistake-num">03</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Контент без системы — «постить когда есть настроение»</h3>
+            <p class="mistake-desc">
+              Алгоритмы работают на регулярность. Аудитория привыкает к ритму. Если постишь когда хочется — алгоритм перестаёт тебя показывать, а аудитория теряет интерес.
+            </p>
+            <p class="mistake-desc">
+              Без контент-плана работа превращается в хаос: то завал, то неделя тишины. Подписчики отписываются. Платформа снижает охваты. Доход нестабилен.
+            </p>
+            <p class="mistake-desc">
+              10 постов в неделю по расписанию работают лучше, чем 30 постов за три дня и потом тишина на две недели. Система важнее интенсивности.
+            </p>
+            <div class="course-marker">
+              В курсе: готовый контент-план на первые 30 дней с шаблонами постов.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ошибка 04 -->
+        <div class="mistake-row reveal-on-scroll" id="m4">
+          <div class="mistake-num">04</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Бесплатный контент без воронки</h3>
+            <p class="mistake-desc">
+              Много подписчиков — ноль продаж. Это классическая ситуация, когда бесплатный контент работает как тупик: людям нравится, они подписываются, но никуда не идут дальше.
+            </p>
+            <p class="mistake-desc">
+              Каждый бесплатный пост должен вести куда-то конкретно — на подписку, на закрытый канал, на Fanvue. Без этого перехода бесплатный контент просто кормит платформу, но не тебя.
+            </p>
+            <p class="mistake-desc">
+              Воронка — это не агрессивные продажи. Это логичный следующий шаг, который ты предлагаешь подписчику. Если его нет — человек уходит и не возвращается.
+            </p>
+            <div class="course-marker">
+              В курсе: готовые схемы воронок от бесплатного контента до оплаты.
+            </div>
+          </div>
+        </div>
+
+        <!-- МЯГКИЙ CTA #1 -->
+        <div class="soft-cta-box reveal-on-scroll">
+          <div>
+            <span class="label-mono">БЕСПЛАТНЫЙ РАЗБОР</span>
+            <h3 class="soft-cta-text">Узнал себя в двух или больше пунктах?</h3>
+            <p class="soft-cta-sub">
+              Именно это мы разбираем на бесплатной диагностической сессии — где конкретно ты теряешь деньги и как это исправить.
+            </p>
+          </div>
+          <div>
+            <a href="#cta-section" class="btn-primary">Записаться на разбор →</a>
+          </div>
+        </div>
+
+        <!-- Ошибка 05 -->
+        <div class="mistake-row reveal-on-scroll" id="m5">
+          <div class="mistake-num">05</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Игнор западного рынка</h3>
+            <p class="mistake-desc">
+              Русскоязычная аудитория платит в 5–10 раз меньше за тот же контент. Это не субъективное мнение — это факт платёжеспособности. $10 подписка на Fanvue от одного американца равна 10 подписчикам на российской платформе.
+            </p>
+            <p class="mistake-desc">
+              Большинство новичков работают на русскоязычную аудиторию просто потому что это проще — не надо разбираться с английским контентом и западными платформами. Но именно здесь теряются основные деньги.
+            </p>
+            <p class="mistake-desc">
+              Западный рынок не требует идеального английского. Он требует правильного позиционирования и понимания, что там покупают и за что платят больше.
+            </p>
+            <div class="course-marker">
+              В курсе: модуль по западному рынку — позиционирование, контент и трафик из USA.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ошибка 06 -->
+        <div class="mistake-row reveal-on-scroll" id="m6">
+          <div class="mistake-num">06</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Технический перфекционизм</h3>
+            <p class="mistake-desc">
+              Месяц на «идеальную» модель вместо запуска за 3 дня. Пока ты оттачиваешь промпты и сравниваешь нейросети — другие уже зарабатывают первые $500.
+            </p>
+            <p class="mistake-desc">
+              Первая версия модели никогда не будет идеальной. И не должна. Она должна быть достаточно хорошей, чтобы начать. Всё остальное улучшается в процессе — на основе реальной обратной связи от аудитории.
+            </p>
+            <p class="mistake-desc">
+              Перфекционизм на старте — это замаскированный страх запуска. Скорость важнее качества на первом месяце работы.
+            </p>
+            <div class="course-marker">
+              В курсе: минимальный жизнеспособный запуск — что должно быть готово до старта, а что можно доделать потом.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ошибка 07 -->
+        <div class="mistake-row reveal-on-scroll" id="m7">
+          <div class="mistake-num">07</div>
+          <div class="mistake-content-inner">
+            <h3 class="mistake-title">Работают в одиночку без обратной связи</h3>
+            <p class="mistake-desc">
+              Нет никого, кто скажет «вот здесь ты теряешь деньги». Ты смотришь на свои цифры и не понимаешь, почему подписчики есть, а продаж нет. Или почему охваты падают. Или почему конкуренты растут быстрее.
+            </p>
+            <p class="mistake-desc">
+              Большинство критических ошибок не видны изнутри. Их видно только со стороны — человеку, который уже прошёл этот путь и знает, где именно застревают новички.
+            </p>
+            <p class="mistake-desc">
+              Среда решает. Те, кто работает в окружении людей с похожими целями и опытным наставником — выходят на доход в 2–3 раза быстрее. Это не просто мотивационная фраза — это то, что показывают цифры учеников.
+            </p>
+            <div class="course-marker">
+              В курсе: закрытое комьюнити учеников и разборы конкретных ситуаций.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ━━ БЛОК 5: ЧТО ДЕЛАЮТ ТЕ, КТО В 10% -->
+    <section class="section-spacing reveal-on-scroll" id="success-section">
+      <span class="label-mono">// КОНТРАСТ</span>
+      <h2>Что делают те, кто зарабатывает</h2>
+
+      <div class="pull-quote">
+        "10% — это не везение и не особый талант. Это конкретные действия, которые легко повторить, если знаешь, что именно делать."
+      </div>
+
+      <div class="success-thesis-list">
+        
+        <!-- Thesis 1 -->
+        <div class="thesis-row">
+          <span class="thesis-num">01</span>
+          <div>
+            <h3 class="thesis-title">Запускают быстро, улучшают в процессе</h3>
+            <p class="thesis-text">
+              Минимально рабочая модель за 3 дня — а не идеальная за месяц.
+            </p>
+          </div>
+        </div>
+
+        <!-- Thesis 2 -->
+        <div class="thesis-row">
+          <span class="thesis-num">02</span>
+          <div>
+            <h3 class="thesis-title">Строят на двух платформах, а не на одной</h3>
+            <p class="thesis-text">
+              Telegram как база + Fanvue как монетизация. Система, а не одна точка отказа.
+            </p>
+          </div>
+        </div>
+
+        <!-- Thesis 3 -->
+        <div class="thesis-row">
+          <span class="thesis-num">03</span>
+          <div>
+            <h3 class="thesis-title">Работают по контент-плану, а не по вдохновению</h3>
+            <p class="thesis-text">
+              Расписание и система — даже когда не хочется и нет идей.
+            </p>
+          </div>
+        </div>
+
+        <!-- Thesis 4 -->
+        <div class="thesis-row">
+          <span class="thesis-num">04</span>
+          <div>
+            <h3 class="thesis-title">Целятся в западную аудиторию с первого дня</h3>
+            <p class="thesis-text">
+              Английский контент, Fanvue, трафик из США — с самого старта.
+            </p>
+          </div>
+        </div>
+
+        <!-- Thesis 5 -->
+        <div class="thesis-row">
+          <span class="thesis-num">05</span>
+          <div>
+            <h3 class="thesis-title">Получают обратную связь и корректируют курс</h3>
+            <p class="thesis-text">
+              Не работают в вакууме. Есть среда, есть разбор, есть кто-то, кто видит ошибки снаружи.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ━━ БЛОК 6: ПЕРЕХОД НА КУРС -->
+  <section class="transition-section reveal-on-scroll" id="course-section">
+    <div class="container">
+      <span class="label-mono">// СЛЕДУЮЩИЙ УРОВЕНЬ</span>
+      <h2>Знать ошибки — это полдела. Исправить их — это курс.</h2>
+
+      <div class="transition-layout">
+        <!-- Left -->
+        <div>
+          <div class="pull-quote" style="margin-top: 0;">
+            "Этот гайд показал тебе, где теряются деньги. Курс показывает, как именно их перестать терять — с разбором твоей конкретной ситуации, инструментами и поддержкой."
+          </div>
+          <p style="font-size: 17px; color: var(--body); line-height: 1.85;">
+            Каждая из семи ошибок разбирается в курсе отдельно — с конкретными инструментами исправления, примерами учеников и пошаговыми шаблонами. Не теория, а работающие практические решения.
+          </p>
+        </div>
+
+        <!-- Right -->
+        <div>
+          <div class="pricing-stack-column">
+            <!-- Tariff 1 -->
+            <div class="price-card">
+              <span class="label-mono" style="margin-bottom: 4px;">САМОСТОЯТЕЛЬНО</span>
+              <h4 class="thesis-title" style="margin-bottom: 4px;">Self-paced</h4>
+              <span class="price-value">$249</span>
+              <p class="thesis-text" style="color: var(--muted); font-size: 13px;">
+                Все материалы курса, шаблоны и контент-планы. Без обратной связи.
+              </p>
+            </div>
+            <!-- Tariff 2 -->
+            <div class="price-card popular">
+              <span class="label-mono" style="margin-bottom: 4px; color: var(--text);">ПОПУЛЯРНЫЙ</span>
+              <h4 class="thesis-title" style="margin-bottom: 4px;">С обратной связью</h4>
+              <span class="price-value">$549</span>
+              <p class="thesis-text" style="color: var(--muted); font-size: 13px;">
+                Курс + еженедельные разборы работ + доступ в закрытое комьюнити учеников.
+              </p>
+            </div>
+            <!-- Tariff 3 -->
+            <div class="price-card">
+              <span class="label-mono" style="margin-bottom: 4px;">МАКСИМАЛЬНЫЙ</span>
+              <h4 class="thesis-title" style="margin-bottom: 4px;">Персональное сопровождение</h4>
+              <span class="price-value">$1599</span>
+              <p class="thesis-text" style="color: var(--muted); font-size: 13px;">
+                Все материалы курса + регулярная личная работа с Вадей под твою модель.
+              </p>
+            </div>
+          </div>
+          
+          <a href="#cta-section" class="btn-primary" style="width: 100%; text-align: center; margin-top: 16px; padding: 16px;">Выбрать тариф →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- ━━ БЛОК 7: CTA — ДИАГНОСТИЧЕСКАЯ СЕССИЯ -->
+    <section id="cta-section" class="section-spacing cta-container reveal-on-scroll">
+      <h2>Разберём твою ситуацию лично</h2>
+      <p style="max-width: 580px; margin: 12px auto 0 auto;">
+        На бесплатной сессии смотрим конкретно на твою модель и ситуацию — какие из этих ошибок актуальны для тебя, что исправить в первую очередь и как выйти на первые деньги быстрее.
+      </p>
+
+      <div class="diagnostic-block reveal-on-scroll">
+        <div class="free-badge">БЕСПЛАТНО</div>
+        <h3 class="diagnostic-title">Диагностическая сессия</h3>
+        <p class="diagnostic-sub">45 минут. Разбор твоей конкретной ситуации.</p>
+
+        <div class="diagnostic-points">
+          <div class="diag-point">Находим, где именно ты теряешь деньги</div>
+          <div class="diag-point">Разбираем, какие ошибки актуальны для тебя</div>
+          <div class="diag-point">Составляем план исправления на 2 недели</div>
+          <div class="diag-point">Отвечаем на все вопросы по запуску</div>
+        </div>
+
+        <div class="for-whom-block">
+          <strong>Кому подходит:</strong> уже пробовал запустить модель или только готовишься — и хочешь избежать типичных ошибок с самого начала.<br>
+          <strong>Не подходит:</strong> если ещё не смотрел гайды .01–.03 (начни с них — там базовая структура).
+        </div>
+
+        <!-- CTA Link -->
+        <a href="https://vadyaofm4.vercel.app" target="_blank" class="btn-cta-full">Записаться на бесплатный разбор →</a>
+        <div class="cta-footnote">Количество мест ограничено. Идет активная запись на следующую неделю.</div>
+      </div>
+
+      <!-- Бонус за запись -->
+      <div class="bonus-block reveal-on-scroll">
+        <div class="bonus-icon-wrapper">
+          <!-- Monochrome Gift Box SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 12 20 22 4 22 4 12"></polyline>
+            <rect x="2" y="7" width="20" height="5"></rect>
+            <line x1="12" y1="22" x2="12" y2="7"></line>
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+          </svg>
+        </div>
+        <div class="bonus-content">
+          <h4 class="diagnostic-title" style="font-size: 20px;">Бонус за запись: закрытый видео-урок</h4>
+          <ul class="bonus-list">
+            <li><span class="check-icon">✓</span> Разбор реального кейса ученика: от 0 до $2500/мес</li>
+            <li><span class="check-icon">✓</span> Топ-3 ошибки, которые убивают доход на старте</li>
+            <li><span class="check-icon">✓</span> Западный рынок: почему USA платит в 10 раз больше</li>
+            <li><span class="check-icon">✓</span> Минимальный запуск: что должно быть готово в день 1</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━ БЛОК 8: СЛЕДУЮЩИЙ ГАЙД -->
+    <section class="next-guide-section reveal-on-scroll" id="next-guide-section">
+      <div>
+        <span class="label-mono">СЛЕДУЮЩИЙ ГАЙД</span>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 8px;">
+          Гайд .05 — Разбор 3 кейсов:<br>$2000–$3000/мес — что общего
+        </h3>
+        <p style="font-size: 15px; color: var(--muted);">
+          Ошибки разобрали. Теперь смотрим на тех, кто всё сделал правильно — конкретные цифры и конкретные действия.
+        </p>
+      </div>
+      <div>
+        <!-- Link to Guide 05 -->
+        <a href="https://vadyaofm5.vercel.app" target="_blank" class="btn-secondary">Читать гайд .05 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ━━ БЛОК 9: FOOTER -->
+  <footer class="main-footer">
+    <div class="container footer-inner">
+      <a href="#" class="nav-logo">VADYA OFM</a>
+      <div class="footer-links">
+        <a href="#hero-section">Ошибки</a>
+        <a href="#success-section">Принципы</a>
+        <a href="#course-section">Тарифы</a>
+        <a href="#cta-section">Разбор</a>
+      </div>
+      <div class="footer-copy">
+        © 2025 Vadya OFM · Все права защищены
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════ -->
+  <script>
+    // 1. SCROLL REVEAL ANIMATIONS (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    
+    const observerOptions = {
+      root: null,
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Trigger only once
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => {
+      observer.observe(el);
+    });
+
+    // 2. STICKY NAV SHADOW ON SCROLL & READING PROGRESS BAR
+    const nav = document.getElementById('main-nav');
+    const progressBar = document.getElementById('reading-progress');
+
+    window.addEventListener('scroll', () => {
+      // Sticky Nav Shadow
+      if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+
+      // Reading Progress
+      const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (totalHeight > 0) {
+        const scrolledPercentage = (window.scrollY / totalHeight) * 100;
+        progressBar.style.width = scrolledPercentage + '%';
+      }
+    });
+
+    // 3. PREMIUM CLIPBOARD COPY INTERACTION
+    const shareBtn = document.getElementById('share-link-btn');
+    const tooltip = document.getElementById('copy-tooltip');
+
+    if (shareBtn && tooltip) {
+      shareBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const copyUrl = shareBtn.getAttribute('data-url');
+        
+        navigator.clipboard.writeText(copyUrl).then(() => {
+          tooltip.classList.add('show');
+          setTimeout(() => {
+            tooltip.classList.remove('show');
+          }, 2000);
+        }).catch(err => {
+          console.warn('Автокопирование не поддерживается браузером. Адрес: ', copyUrl);
+        });
+      });
+    }
+
+    // 4. MISTAKES SEQUENCE TRIGGER (Fade in sequence inside mistakes rows)
+    const mistakeRows = document.querySelectorAll('.mistake-row');
+    const mistakeObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('mistake-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: null, threshold: 0.1 });
+
+    mistakeRows.forEach(row => {
+      mistakeObserver.observe(row);
+    });
+  </script>
+</body>
+</html>
